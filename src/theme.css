@@ -1,0 +1,30 @@
+/* Copybook design tokens — warm/bookish paper. Tokens only; no component rules. */
+:root {
+  /* Paper + ink */
+  --bg: #f7f3ea;            /* warm off-white paper */
+  --bg-raised: #fdfbf5;     /* cards, control bar */
+  --ink: #1f1a17;           /* near-black, warm */
+
+  /* Guide layer */
+  --guide: #9a938a;         /* gray trace text */
+  --guide-opacity: 0.45;    /* default trace-text opacity */
+  --rule: #a8c3dc;          /* faint blue ruled lines */
+
+  /* Accent (one) */
+  --accent: #b5542d;        /* terracotta — buttons, active states */
+  --accent-soft: #b5542d22;
+
+  /* Chrome */
+  --border: #d9d2c4;
+  --shadow: 0 2px 10px rgba(31, 26, 23, 0.08);
+  --radius: 10px;
+  --radius-sm: 6px;
+
+  /* Type (UI chrome only — practice fonts come from config/fonts.ts) */
+  --font-ui: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-size-ui: 14px;
+
+  /* Layout */
+  --bar-height: 64px;
+  --touch-target: 44px;    /* minimum hit size — tablet-first */
+}

@@ -1,0 +1,22 @@
+.write-stage {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-raised);
+}
+
+.write-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.guide-canvas {
+  z-index: 0;
+}
+
+.ink-canvas {
+  z-index: 1;
+  /* Invariant 3: stop touch scroll/zoom from hijacking pen strokes */
+  touch-action: none;
+}
