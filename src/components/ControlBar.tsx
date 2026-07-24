@@ -1,10 +1,8 @@
-import { APP_NAME } from '../config/app'
+import { APP_NAME, PEN_COLORS } from '../config/app'
 import { FONTS } from '../config/fonts'
 import { CUSTOM_SET_ID, PRACTICE_SETS, getSet } from '../config/practice'
 import type { Settings } from '../lib/store'
 import './ControlBar.css'
-
-const PEN_COLORS = ['#1f1a17', '#1d4ed8', '#b5542d', '#166534']
 
 const printFonts = FONTS.filter((f) => f.category === 'print')
 const cursiveFonts = FONTS.filter((f) => f.category === 'cursive')
@@ -14,9 +12,20 @@ type Props = {
   update: (patch: Partial<Settings>) => void
   onUndo: () => void
   onClear: () => void
+  onSaveImage: () => void
+  onToggleFullscreen: () => void
+  isFullscreen: boolean
 }
 
-export function ControlBar({ settings, update, onUndo, onClear }: Props) {
+export function ControlBar({
+  settings,
+  update,
+  onUndo,
+  onClear,
+  onSaveImage,
+  onToggleFullscreen,
+  isFullscreen,
+}: Props) {
   const isCustom = settings.setId === CUSTOM_SET_ID
   const set = isCustom ? null : getSet(settings.setId)
   const itemCount = set?.items.length ?? 0
@@ -175,6 +184,23 @@ export function ControlBar({ settings, update, onUndo, onClear }: Props) {
         <button className="cb-button" onClick={onClear}>
           Clear
         </button>
+        <button className="cb-button" onClick={onSaveImage}>
+          Save image
+        </button>
+        <button className="cb-button" onClick={onToggleFullscreen}>
+          {isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+        </button>
+      </div>
+
+      <div className="cb-group">
+        <label className="cb-toggle">
+          <input
+            type="checkbox"
+            checked={settings.controlsRight}
+            onChange={(e) => update({ controlsRight: e.target.checked })}
+          />
+          Left-handed (controls on right)
+        </label>
       </div>
     </div>
   )

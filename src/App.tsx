@@ -5,12 +5,8 @@ import { useInk } from './hooks/useInk'
 import { useGuide } from './hooks/useGuide'
 import { getFont } from './config/fonts'
 import { CUSTOM_SET_ID, getSet } from './config/practice'
-import {
-  DEFAULT_SETTINGS,
-  loadCustomText,
-  saveCustomText,
-  type Settings,
-} from './lib/store'
+import { loadSettings, saveSettings, type Settings } from './lib/store'
+import { compositePage, exportFilename } from './lib/exportImage'
 
 function practiceText(settings: Settings): string {
   if (settings.setId === CUSTOM_SET_ID) return settings.customText
@@ -20,19 +16,27 @@ function practiceText(settings: Settings): string {
 }
 
 export default function App() {
-  const [settings, setSettings] = useState<Settings>(() => ({
-    ...DEFAULT_SETTINGS,
-    customText: loadCustomText(globalThis.localStorage),
-  }))
+  const [settings, setSettings] = useState<Settings>(() =>
+    loadSettings(globalThis.localStorage),
+  )
   const [resizeTick, setResizeTick] = useState(0)
+  const [isFullscreen, setIsFullscreen] = useState(false)
 
   const update = useCallback((patch: Partial<Settings>) => {
     setSettings((s) => ({ ...s, ...patch }))
   }, [])
 
+  // Auto-save. Settings load synchronously in the state initializer, so by the
+  // time this effect first runs the state is already the loaded state.
   useEffect(() => {
-    saveCustomText(globalThis.localStorage, settings.customText)
-  }, [settings.customText])
+    saveSettings(globalThis.localStorage, settings)
+  }, [settings])
+
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', onChange)
+    return () => document.removeEventListener('fullscreenchange', onChange)
+  }, [])
 
   const guideRef = useRef<HTMLCanvasElement>(null)
   const inkRef = useRef<HTMLCanvasElement>(null)
@@ -53,9 +57,51 @@ export default function App() {
     setResizeTick((t) => t + 1)
   }, [ink])
 
+  const onSaveImage = useCallback(() => {
+    const guide = guideRef.current
+    const inkCanvas = inkRef.current
+    if (!guide || !inkCanvas) return
+    const out = document.createElement('canvas')
+    out.width = inkCanvas.width
+    out.height = inkCanvas.height
+    const ctx = out.getContext('2d')
+    if (!ctx) return
+    const paper =
+      getComputedStyle(document.documentElement).getPropertyValue('--bg-raised').trim() ||
+      '#ffffff'
+    compositePage(ctx, guide, inkCanvas, out.width, out.height, paper)
+    out.toBlob((blob) => {
+      if (!blob) return
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = exportFilename(new Date())
+      a.click()
+      URL.revokeObjectURL(url)
+    }, 'image/png')
+  }, [])
+
+  const onToggleFullscreen = useCallback(() => {
+    if (document.fullscreenElement) {
+      void document.exitFullscreen()
+    } else {
+      void document.documentElement.requestFullscreen().catch(() => {
+        // Not available (iframe without allowfullscreen, etc.) — no-op.
+      })
+    }
+  }, [])
+
   return (
     <div className={`app${settings.controlsRight ? ' controls-right' : ''}`}>
-      <ControlBar settings={settings} update={update} onUndo={ink.undo} onClear={ink.clear} />
+      <ControlBar
+        settings={settings}
+        update={update}
+        onUndo={ink.undo}
+        onClear={ink.clear}
+        onSaveImage={onSaveImage}
+        onToggleFullscreen={onToggleFullscreen}
+        isFullscreen={isFullscreen}
+      />
       <main className="stage-area">
         <WriteStage guideRef={guideRef} inkRef={inkRef} onCanvasesResized={onCanvasesResized} />
       </main>
