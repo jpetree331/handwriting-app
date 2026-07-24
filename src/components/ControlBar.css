@@ -2,8 +2,8 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: 148px;
-  padding: 16px 12px;
+  width: 216px;
+  padding: 16px 14px;
   background: var(--bg-raised);
   border-right: 1px solid var(--border);
   overflow-y: auto;
@@ -72,6 +72,70 @@
 .cb-button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+.cb-select {
+  min-height: var(--touch-target);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-ui);
+  padding: 8px;
+  width: 100%;
+}
+
+.cb-textarea {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-ui);
+  padding: 8px;
+  width: 100%;
+  resize: vertical;
+}
+
+.cb-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cb-nav-btn {
+  width: var(--touch-target);
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+.cb-nav-label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: 12px;
+  gap: 2px;
+}
+
+.cb-nav-label small {
+  color: var(--guide);
+}
+
+.cb-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.cb-toggle input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
 }
 
 input[type='range'] {
