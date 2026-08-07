@@ -19,7 +19,9 @@ export function useInk(
 ): InkApi {
   const strokesRef = useRef<Stroke[]>([])
   const currentRef = useRef<Stroke | null>(null)
+  const lastClearedRef = useRef<Stroke[] | null>(null)
   const activePointerRef = useRef<number | null>(null)
+  const activePointerTypeRef = useRef<string | null>(null)
   const penSeenRef = useRef(false)
   const penRef = useRef(pen)
   penRef.current = pen
@@ -50,8 +52,18 @@ export function useInk(
     const onPointerDown = (e: PointerEvent) => {
       if (e.pointerType === 'pen') penSeenRef.current = true
       if (rejected(e)) return
-      if (activePointerRef.current !== null) return
+      if (activePointerRef.current !== null) {
+        // A palm can land before the pen has ever been seen and claim the
+        // canvas. The pen always wins: discard the touch "stroke" (it was a
+        // palm, not writing) and let the pen take over.
+        if (e.pointerType === 'pen' && activePointerTypeRef.current === 'touch') {
+          currentRef.current = null
+        } else {
+          return
+        }
+      }
       activePointerRef.current = e.pointerId
+      activePointerTypeRef.current = e.pointerType
       try {
         canvas.setPointerCapture(e.pointerId)
       } catch {
@@ -88,6 +100,7 @@ export function useInk(
         currentRef.current = null
       }
       activePointerRef.current = null
+      activePointerTypeRef.current = null
       if (canvas.hasPointerCapture(e.pointerId)) {
         canvas.releasePointerCapture(e.pointerId)
       }
@@ -107,11 +120,20 @@ export function useInk(
   }, [inkRef, rerender])
 
   const undo = useCallback(() => {
-    strokesRef.current.pop()
+    if (strokesRef.current.length === 0 && lastClearedRef.current) {
+      // Undo brings back a cleared page — Clear is forgivable.
+      strokesRef.current = lastClearedRef.current
+      lastClearedRef.current = null
+    } else {
+      strokesRef.current.pop()
+    }
     rerender()
   }, [rerender])
 
   const clear = useCallback(() => {
+    if (strokesRef.current.length > 0) {
+      lastClearedRef.current = strokesRef.current
+    }
     strokesRef.current = []
     currentRef.current = null
     rerender()

@@ -65,6 +65,12 @@ export const PRACTICE_SETS: PracticeSet[] = [
 /** The sentinel practice "set" for Jo's own text. */
 export const CUSTOM_SET_ID = 'custom'
 
+/** The sentinel practice "set" for her saved paragraphs. */
+export const SAVED_SET_ID = 'saved'
+
+/** How many saved paragraphs we keep before Save disables. */
+export const SAVED_TEXTS_MAX = 50
+
 export const DEFAULT_SET_ID = PRACTICE_SETS[0].id
 
 export function getSet(id: string): PracticeSet {

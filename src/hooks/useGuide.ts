@@ -39,7 +39,9 @@ export function useGuide(guideRef: RefObject<HTMLCanvasElement | null>, opts: Gu
       const ctx = canvas?.getContext('2d')
       if (!canvas || !ctx) return
 
-      const widthPx = canvas.getBoundingClientRect().width
+      const rect = canvas.getBoundingClientRect()
+      const widthPx = rect.width
+      const heightPx = rect.height
       const styles = getComputedStyle(document.documentElement)
       const guideColor = styles.getPropertyValue('--guide').trim() || '#9a938a'
       const ruleColor = styles.getPropertyValue('--rule').trim() || '#a8c3dc'
@@ -54,6 +56,23 @@ export function useGuide(guideRef: RefObject<HTMLCanvasElement | null>, opts: Gu
         showText,
         widthPx,
       })
+
+      // The page doesn't scroll — say so when text runs off the bottom
+      // instead of silently hiding it.
+      const hidden = layout.lines.filter((l) => l.ascenderY >= heightPx).length
+      if (hidden > 0) {
+        ctx.save()
+        ctx.font = '12px "IBM Plex Mono", monospace'
+        ctx.fillStyle = guideColor
+        ctx.textAlign = 'right'
+        ctx.textBaseline = 'bottom'
+        ctx.fillText(
+          `▼ ${hidden} more line${hidden === 1 ? '' : 's'} below — try a smaller size`,
+          widthPx - 12,
+          heightPx - 8,
+        )
+        ctx.restore()
+      }
     }
 
     void paint()

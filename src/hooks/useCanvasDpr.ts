@@ -31,9 +31,11 @@ export function useCanvasDpr(
         const ctx = canvas.getContext('2d')
         ctx?.setTransform(dpr, 0, 0, dpr, 0, 0)
       }
-      console.log(
-        `[copybook] canvases sized ${Math.round(width)}×${Math.round(height)} css px @ dpr=${dpr}`,
-      )
+      if (import.meta.env.DEV) {
+        console.log(
+          `[copybook] canvases sized ${Math.round(width)}×${Math.round(height)} css px @ dpr=${dpr}`,
+        )
+      }
       onResizeRef.current?.()
     }
 

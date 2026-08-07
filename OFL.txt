@@ -11,7 +11,16 @@ Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
 --- @fontsource/kalam ---
 Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com) Kalam-Regular.ttf: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com) Kalam-Bold.ttf: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
 
+--- @fontsource/caveat ---
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+--- @fontsource/gochi-hand ---
+Copyright (c) 2011, HT Fonts (www.htfonts.com info@htfonts.com), with Reserved Font Names "Gochi" and "Gochi Hand"
+
 --- @fontsource/playwrite-us-modern ---
+Google Inc.
+
+--- @fontsource/playwrite-it-moderna ---
 Google Inc.
 
 --- @fontsource/dancing-script ---
@@ -19,6 +28,30 @@ Copyright 2016 The Dancing Script Project Authors (https://github.com/googlefont
 
 --- @fontsource/sacramento ---
 Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Name 'Sacramento'
+
+--- @fontsource/grand-hotel ---
+Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Name "Grand Hotel"
+
+--- @fontsource/great-vibes ---
+Copyright 2010 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+
+--- @fontsource/allura ---
+Copyright 2010 The Allura Project Authors (https://github.com/googlefonts/allura)
+
+--- @fontsource/alex-brush ---
+Copyright 2011 The Alex Brush Project Authors (https://github.com/googlefonts/alex-brush)
+
+--- @fontsource/mr-dafoe ---
+Copyright (c) 2004 Alejandro Paul (sudtipos@sudtipos.com), with Reserved Font Name "Mr Dafoe"
+
+--- @fontsource/yellowtail ---
+                                 Apache License
+
+--- @fontsource/homemade-apple ---
+                                 Apache License
+
+--- @fontsource/la-belle-aurore ---
+Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com kimberlygeswein@gmail.com)
 
 --- @fontsource/ibm-plex-mono ---
 Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLight.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-LightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Regular.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Italic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Medium.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-MediumItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Bold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-BoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved.

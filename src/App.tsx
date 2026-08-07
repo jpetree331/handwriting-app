@@ -1,15 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ControlBar } from './components/ControlBar'
+import { StageToolbar } from './components/StageToolbar'
 import { WriteStage } from './components/WriteStage'
 import { useInk } from './hooks/useInk'
 import { useGuide } from './hooks/useGuide'
 import { getFont } from './config/fonts'
-import { CUSTOM_SET_ID, getSet } from './config/practice'
+import { CUSTOM_SET_ID, SAVED_SET_ID, getSet } from './config/practice'
 import { loadSettings, saveSettings, type Settings } from './lib/store'
 import { compositePage, exportFilename } from './lib/exportImage'
 
 function practiceText(settings: Settings): string {
   if (settings.setId === CUSTOM_SET_ID) return settings.customText
+  if (settings.setId === SAVED_SET_ID) {
+    const i = Math.min(settings.itemIndex, settings.savedTexts.length - 1)
+    return settings.savedTexts[i]?.text ?? ''
+  }
   const set = getSet(settings.setId)
   const item = set.items[Math.min(settings.itemIndex, set.items.length - 1)] ?? set.items[0]
   return item.text
@@ -41,6 +46,15 @@ export default function App() {
   const guideRef = useRef<HTMLCanvasElement>(null)
   const inkRef = useRef<HTMLCanvasElement>(null)
   const ink = useInk(inkRef, { color: settings.penColor, size: settings.penSize })
+
+  // A page of writing lives only on the canvas until saved — warn on close.
+  useEffect(() => {
+    const guard = (e: BeforeUnloadEvent) => {
+      if (ink.getStrokes().length > 0) e.preventDefault()
+    }
+    window.addEventListener('beforeunload', guard)
+    return () => window.removeEventListener('beforeunload', guard)
+  }, [ink])
 
   useGuide(guideRef, {
     fontFamily: getFont(settings.fontId).family,
@@ -93,17 +107,16 @@ export default function App() {
 
   return (
     <div className={`app${settings.controlsRight ? ' controls-right' : ''}`}>
-      <ControlBar
-        settings={settings}
-        update={update}
-        onUndo={ink.undo}
-        onClear={ink.clear}
-        onSaveImage={onSaveImage}
-        onToggleFullscreen={onToggleFullscreen}
-        isFullscreen={isFullscreen}
-      />
+      <ControlBar settings={settings} update={update} />
       <main className="stage-area">
         <WriteStage guideRef={guideRef} inkRef={inkRef} onCanvasesResized={onCanvasesResized} />
+        <StageToolbar
+          onUndo={ink.undo}
+          onClear={ink.clear}
+          onSaveImage={onSaveImage}
+          onToggleFullscreen={onToggleFullscreen}
+          isFullscreen={isFullscreen}
+        />
       </main>
     </div>
   )

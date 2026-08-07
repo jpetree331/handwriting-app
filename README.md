@@ -9,15 +9,20 @@ Made for Jo. 🖊️
 
 1. Open Copybook in Edge on your Surface and pick something to practice from
    the **Practice** menu — a pangram, the alphabet, or **My own text** to type
-   anything you like.
-2. Pick a **Font** — print styles first, cursive when you're feeling brave.
-   The gray text is your guide.
-3. Trace right over the gray letters with your pen. Press harder and the line
+   or paste anything you like.
+2. Found a paragraph you'll want again? In **My own text**, tap **Save to my
+   list** — it joins your **Saved** collection, ready any time (and deletable
+   when you're done with it).
+3. Pick a **Font** — print styles, proper cursive, or the **Signature & fancy**
+   styles when you're feeling elegant. The gray text is your guide.
+4. Trace right over the gray letters with your pen. Press harder and the line
    gets thicker, just like a real pen.
-4. Use **Fade** to make the guide lighter as you improve, until you can turn
+5. Use **Fade** to make the guide lighter as you improve, until you can turn
    **Trace text** off entirely and write on blank ruled lines.
-5. **Save image** keeps a page you're proud of. **Undo** forgives the stroke
-   you're not.
+6. The little toolbar at the top of the page holds **Undo**, **Clear**,
+   **Save** (keeps a picture of your page) and **Fullscreen**. Clear asks
+   "Sure?" before it wipes anything — and even then, Undo can bring the page
+   back.
 
 ### Installing it like an app
 
@@ -39,6 +44,8 @@ edge, out from under your writing hand.
 - When a letter keeps going wrong, try **Letters → Tricky pairs** and trace
   just that shape a few times.
 - Rest your palm on the screen — the app knows it's not the pen.
+- Finish (or save) your page before turning the screen sideways — rotating
+  re-flows the guide text, and ink you've already written stays where it was.
 
 ## Honest answers to fair questions
 
@@ -52,5 +59,12 @@ browser's own storage. Nothing is uploaded anywhere.
 out of the way. You're the judge.
 
 **What are the fonts?** Real open-licensed typefaces chosen as models worth
-copying — Andika, Patrick Hand and Kalam for print; Playwrite, Dancing Script
-and Sacramento for cursive (license in `OFL.txt`).
+copying — clean prints like Andika and Patrick Hand, schoolbook cursives like
+Playwrite (including an italic one in the Barchowsky style), and a shelf of
+signature scripts like Great Vibes, Alex Brush and Homemade Apple (license in
+`OFL.txt`).
+
+**Where are the fonts I asked for by name?** Those particular ones aren't
+openly licensed, so they can't legally ship inside the app — instead each
+style you asked for has an open-licensed twin in the **Signature & fancy**
+group. Try them; you'll recognize the vibes.
